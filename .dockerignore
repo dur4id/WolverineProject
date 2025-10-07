@@ -1,0 +1,8 @@
+bin
+obj
+*.user
+*.suo
+*.swp
+*.log
+**/*.Secrets.json
+./.idea
