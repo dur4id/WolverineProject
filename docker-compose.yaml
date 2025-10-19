@@ -21,6 +21,7 @@ services:
     ports:
       - "9092:9092"
       - "9094:9094"
+      - "9999:9999"
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -32,6 +33,8 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_JMX_PORT: 9999
+      KAFKA_JMX_HOSTNAME: kafka
     volumes:
       - ./data/kafka:/var/lib/kafka/data
     networks:
@@ -93,7 +96,8 @@ services:
       - KAFKA_CLUSTERS_0_NAME=local
       - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092
       - KAFKA_CLUSTERS_0_ZOOKEEPER=zookeeper:2181
-      - KAFKA_CLUSTERS_0_METRICS_PORT=9308
+      - KAFKA_CLUSTERS_0_JMXPORT=9999
+      - DYNAMIC_CONFIG_ENABLED=true
     ports:
       - "8085:8080"
     networks:
