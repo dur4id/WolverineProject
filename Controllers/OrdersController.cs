@@ -1,7 +1,4 @@
-using System;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 using Wolverine;
 
 namespace WolverineProject.Controllers;
@@ -19,10 +16,7 @@ public class OrdersController(IMessageBus messageBus, ILogger<OrdersController> 
         logger.LogInformation("Published ProcessOrder message for {OrderId}", id);
         return Accepted(new { id, status = "processing", });
     }
-    [HttpGet("{id:guid}")]
-    public IActionResult GetOrder(Guid id)
-    {
-        return Ok(new { id, status = "pending",});
-    }
-}
 
+    [HttpGet("{id:guid}")]
+    public IActionResult GetOrder(Guid id) => Ok(new { id, status = "pending", });
+}

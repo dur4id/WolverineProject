@@ -18,7 +18,7 @@ This project demonstrates a complete setup of Wolverine with Kafka messaging and
 | Prometheus | http://localhost:9090 | - | Metrics explorer |
 | Kafka UI | http://localhost:8085 | - | Browse topics, partitions, messages |
 | Kafka Exporter | http://localhost:9308/metrics | - | Kafka metrics for Prometheus |
-| Wolverine App | http://localhost:8081 | - | Main application with /metrics endpoint |
+| Wolverine App | http://localhost:8888 | - | Main application with /metrics endpoint |
 | Kafka Bootstrap | localhost:9094 | - | Connect from local Wolverine app |
 
 ## Getting Started
@@ -67,13 +67,13 @@ The app will be available at http://localhost:5111
 
 Using curl:
 ```bash
-curl -X POST http://localhost:8081/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 ```
 
 Or using PowerShell:
 ```powershell
 $orderId = [guid]::NewGuid()
-Invoke-WebRequest -Method POST -Uri "http://localhost:8081/orders/$orderId/process"
+Invoke-WebRequest -Method POST -Uri "http://localhost:8888/orders/$orderId/process"
 ```
 
 ### 2. View Messages in Kafka UI
@@ -156,7 +156,7 @@ The application exports metrics to Prometheus via OpenTelemetry:
 ### Prometheus Scraping
 
 Prometheus scrapes metrics from:
-- Wolverine app: `http://test-app:8081/metrics`
+- Wolverine app: `http://test-app:8888/metrics`
 - Kafka exporter: `http://kafka-exporter:9308`
 
 ### Grafana Dashboards

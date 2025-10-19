@@ -24,10 +24,10 @@ The app will automatically use `localhost:9094` to connect to Kafka (configured 
 
 ```bash
 # Send a test message
-curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # Check metrics
-curl http://localhost:5000/metrics
+curl http://localhost:8888/metrics
 ```
 
 ## Configuration
@@ -88,7 +88,7 @@ dotnet run
 
 | Service | URL | Purpose |
 |---------|-----|---------|
-| **Wolverine App** | http://localhost:5000 | Your local app (default .NET port) |
+| **Wolverine App** | http://localhost:8888 | Your local app |
 | **Kafka (External)** | localhost:9094 | Kafka broker for host machine |
 | **Grafana** | http://localhost:3000 | Dashboards (admin/admin) |
 | **Prometheus** | http://localhost:9090 | Metrics explorer |
@@ -103,7 +103,7 @@ dotnet run
 docker-compose up -d
 
 # Access the app
-curl http://localhost:8081/orders/$(uuidgen)/process
+curl http://localhost:8888/orders/$(uuidgen)/process
 ```
 
 **Configuration**: Uses `kafka:9092` (internal Docker network)
@@ -118,7 +118,7 @@ docker-compose up -d zookeeper kafka kafka-exporter prometheus grafana kafka-ui
 dotnet run
 
 # Access the app
-curl http://localhost:5000/orders/$(uuidgen)/process
+curl http://localhost:8888/orders/$(uuidgen)/process
 ```
 
 **Configuration**: Uses `localhost:9094` (from `appsettings.Development.json`)
@@ -214,7 +214,7 @@ dotnet run
 dotnet watch run
 
 # 5. Test changes
-curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # 6. View logs in terminal
 # Logs appear in the terminal where you ran dotnet run
@@ -317,7 +317,7 @@ dotnet run
 
 ### View Metrics
 
-1. **Application metrics**: http://localhost:5000/metrics
+1. **Application metrics**: http://localhost:8888/metrics
 2. **Prometheus**: http://localhost:9090
 3. **Grafana**: http://localhost:3000
 
@@ -435,7 +435,7 @@ docker-compose up -d
 dotnet watch run
 
 # Test
-curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # Monitor
 open http://localhost:3000  # Grafana

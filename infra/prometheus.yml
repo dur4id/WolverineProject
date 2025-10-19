@@ -7,14 +7,14 @@ scrape_configs:
   - job_name: "wolverine-app-docker"
     metrics_path: /metrics
     static_configs:
-      - targets: ["test-app:8081"]
+      - targets: ["test-app:8888"]
     scrape_interval: 5s
 
   # Wolverine app running locally (development)
   - job_name: "wolverine-app-local"
     metrics_path: /metrics
     static_configs:
-      - targets: ["host.docker.internal:5000"]
+      - targets: ["host.docker.internal:8888"]
     scrape_interval: 5s
 
   # Kafka metrics exporter

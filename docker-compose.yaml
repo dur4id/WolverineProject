@@ -109,10 +109,10 @@ services:
 #      dockerfile: Dockerfile
 #    container_name: test-app
 #    environment:
-#      - ASPNETCORE_URLS=http://+:8081
+#      - ASPNETCORE_URLS=http://+:8888
 #      - KAFKA__BOOTSTRAP=kafka:9092
 #    ports:
-#      - "8081:8081"
+#      - "8888:8888"
 #    depends_on:
 #      - kafka
 #    networks:
@@ -128,5 +128,5 @@ networks:
 # Grafana                         | http://localhost:3000 → admin / admin           | dashboards
 # Prometheus                      | http://localhost:9090                           | metrics explorer
 # Kafka Exporter metrics          | http://localhost:9308/metrics                   | for Prometheus
-# Test Wolverine app              | http://localhost:8081                           | /metrics, /orders/{id}/process
+# Test Wolverine app              | http://localhost:8888                           | /metrics, /orders/{id}/process
 # Kafka bootstrap                 | http://localhost:9094                           | connect from your local Wolverine app

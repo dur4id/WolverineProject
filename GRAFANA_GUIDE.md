@@ -58,7 +58,7 @@ To see metrics in Grafana, you need to send some messages:
 
 # Option 2: Manual testing
 for i in {1..20}; do
-  curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+  curl -X POST http://localhost:8888/orders/$(uuidgen)/process
   sleep 0.5
 done
 ```
@@ -87,8 +87,8 @@ done
 
 **Check 1: Is the app running?**
 ```bash
-# Check if app is listening on port 5000
-lsof -i :5000
+# Check if app is listening on port 8888
+lsof -i :8888
 
 # If not running, start it:
 dotnet run
@@ -98,7 +98,7 @@ dotnet run
 
 **Check 2: Send test messages**
 ```bash
-curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 ```
 
 **Check 3: Verify Prometheus is scraping**
@@ -129,8 +129,8 @@ dotnet run
 ```
 
 **2. Wrong port in prometheus.yml**
-- Local app should use port 5000
-- Docker app should use port 8081
+- Local app should use port 8888
+- Docker app should use port 8888
 - Check `infra/prometheus.yml`
 
 **3. Prometheus needs restart**
@@ -156,7 +156,7 @@ docker-compose restart prometheus
 
 **HTTP metrics** (from your app):
 ```bash
-curl http://localhost:5000/metrics | grep http_server
+curl http://localhost:8888/metrics | grep http_server
 ```
 
 **Kafka metrics** (from kafka-exporter):
@@ -197,7 +197,7 @@ docker-compose logs prometheus
 ```bash
 # Send more requests
 for i in {1..100}; do
-  curl -X POST http://localhost:5000/orders/$(uuidgen)/process &
+  curl -X POST http://localhost:8888/orders/$(uuidgen)/process &
 done
 wait
 ```
@@ -345,8 +345,8 @@ Before expecting to see data in Grafana:
 - [ ] Dashboard "Wolverine & Kafka Monitoring" exists
 - [ ] Prometheus datasource is configured
 - [ ] Prometheus is running (http://localhost:9090)
-- [ ] Application is running on port 5000
-- [ ] Application exposes metrics at http://localhost:5000/metrics
+- [ ] Application is running on port 8888
+- [ ] Application exposes metrics at http://localhost:8888/metrics
 - [ ] Kafka is running
 - [ ] Kafka-exporter is running
 - [ ] Test messages have been sent
@@ -369,7 +369,7 @@ You know Grafana is working when:
 ### URLs
 - **Grafana**: http://localhost:3000
 - **Prometheus**: http://localhost:9090
-- **App Metrics**: http://localhost:5000/metrics
+- **App Metrics**: http://localhost:8888/metrics
 - **Kafka Metrics**: http://localhost:9308/metrics
 
 ### Commands
@@ -378,11 +378,11 @@ You know Grafana is working when:
 ./start-and-test.sh
 
 # Send a single message
-curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # Send 20 messages
 for i in {1..20}; do
-  curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+  curl -X POST http://localhost:8888/orders/$(uuidgen)/process
   sleep 0.5
 done
 
@@ -390,7 +390,7 @@ done
 curl http://localhost:9090/api/v1/targets
 
 # Check app metrics
-curl http://localhost:5000/metrics
+curl http://localhost:8888/metrics
 
 # Restart Prometheus
 docker-compose restart prometheus
@@ -415,12 +415,12 @@ If you've tried everything and Grafana still shows no data:
 2. **Check all services are running**:
    ```bash
    docker-compose ps
-   lsof -i :5000  # App
+   lsof -i :8888  # App
    ```
 
 3. **Verify Prometheus can scrape**:
    ```bash
-   curl http://localhost:5000/metrics
+   curl http://localhost:8888/metrics
    ```
 
 4. **Check Prometheus targets**:

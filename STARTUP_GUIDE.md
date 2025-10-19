@@ -46,7 +46,7 @@ dotnet run
 
 ```bash
 # Send a test message
-curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # Or use the test script
 ./test-kafka.sh
@@ -147,10 +147,10 @@ docker-compose up -d test-app
 
 ```bash
 # Health check
-curl http://localhost:5000/
+curl http://localhost:8888/
 
 # Send a message
-curl -X POST http://localhost:5000/orders/12345678-1234-1234-1234-123456789012/process
+curl -X POST http://localhost:8888/orders/12345678-1234-1234-1234-123456789012/process
 
 # Expected response:
 # {"orderId":"12345678-1234-1234-1234-123456789012","status":"processing"}
@@ -316,7 +316,7 @@ rate(kafka_topic_partition_current_offset{topic="orders"}[5m])
 
 ### Application Metrics
 
-**URL**: http://localhost:5000/metrics
+**URL**: http://localhost:8888/metrics
 
 Raw Prometheus metrics from the application.
 
@@ -326,11 +326,11 @@ Raw Prometheus metrics from the application.
 
 ```bash
 # Send a single message
-curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # Send multiple messages
 for i in {1..10}; do
-  curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+  curl -X POST http://localhost:8888/orders/$(uuidgen)/process
   echo "Sent message $i"
   sleep 0.5
 done
@@ -351,7 +351,7 @@ done
 ```bash
 # Send 100 messages
 for i in {1..100}; do
-  curl -X POST http://localhost:5000/orders/$(uuidgen)/process &
+  curl -X POST http://localhost:8888/orders/$(uuidgen)/process &
 done
 wait
 
@@ -388,7 +388,7 @@ open http://localhost:8085  # Kafka UI
 # Just edit files and save
 
 # Test your changes
-curl -X POST http://localhost:5000/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # Check logs in terminal
 # Monitor in Grafana
@@ -473,7 +473,7 @@ Before starting development, ensure:
 You know everything is working when:
 
 ✅ `docker-compose ps` shows all services as "Up"
-✅ `curl http://localhost:5000/` returns `{"ok":true}`
+✅ `curl http://localhost:8888/` returns `{"ok":true}`
 ✅ Sending a message returns HTTP 202 Accepted
 ✅ App logs show "Processing order ... from Kafka"
 ✅ Kafka UI shows messages in "orders" topic

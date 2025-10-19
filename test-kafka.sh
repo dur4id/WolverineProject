@@ -27,7 +27,7 @@ sleep 5
 
 # Test health endpoint
 echo "🏥 Testing health endpoint..."
-HEALTH_RESPONSE=$(curl -s http://localhost:8081/)
+HEALTH_RESPONSE=$(curl -s http://localhost:8888/)
 if echo "$HEALTH_RESPONSE" | grep -q "ok"; then
     echo "✅ Health check passed"
 else
@@ -40,7 +40,7 @@ echo ""
 echo "📨 Sending test messages to Kafka..."
 for i in {1..5}; do
     ORDER_ID=$(uuidgen)
-    RESPONSE=$(curl -s -X POST http://localhost:8081/orders/$ORDER_ID/process)
+    RESPONSE=$(curl -s -X POST http://localhost:8888/orders/$ORDER_ID/process)
     if echo "$RESPONSE" | grep -q "processing"; then
         echo "✅ Message $i sent successfully (Order ID: $ORDER_ID)"
     else
@@ -52,7 +52,7 @@ echo ""
 
 # Check metrics endpoint
 echo "📊 Checking metrics endpoint..."
-METRICS=$(curl -s http://localhost:8081/metrics)
+METRICS=$(curl -s http://localhost:8888/metrics)
 if echo "$METRICS" | grep -q "http_server_requests"; then
     echo "✅ Metrics endpoint is working"
 else
@@ -65,8 +65,8 @@ echo "🌐 Service URLs:"
 echo "   Grafana:        http://localhost:3000 (admin/admin)"
 echo "   Prometheus:     http://localhost:9090"
 echo "   Kafka UI:       http://localhost:8085"
-echo "   Wolverine App:  http://localhost:8081"
-echo "   Metrics:        http://localhost:8081/metrics"
+echo "   Wolverine App:  http://localhost:8888"
+echo "   Metrics:        http://localhost:8888/metrics"
 echo ""
 
 echo "✨ Test completed successfully!"

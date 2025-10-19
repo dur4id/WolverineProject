@@ -47,11 +47,11 @@ Send a test message:
 
 ```bash
 # macOS/Linux
-curl -X POST http://localhost:8081/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # Windows PowerShell
 $orderId = [guid]::NewGuid()
-Invoke-WebRequest -Method POST -Uri "http://localhost:8081/orders/$orderId/process"
+Invoke-WebRequest -Method POST -Uri "http://localhost:8888/orders/$orderId/process"
 ```
 
 ## Step 4: View the Results
@@ -96,7 +96,7 @@ Generate some load to see the metrics:
 ```bash
 # Send 10 messages
 for i in {1..10}; do
-  curl -X POST http://localhost:8081/orders/$(uuidgen)/process
+  curl -X POST http://localhost:8888/orders/$(uuidgen)/process
   sleep 1
 done
 ```
@@ -107,7 +107,7 @@ Or on Windows PowerShell:
 # Send 10 messages
 1..10 | ForEach-Object {
   $orderId = [guid]::NewGuid()
-  Invoke-WebRequest -Method POST -Uri "http://localhost:8081/orders/$orderId/process"
+  Invoke-WebRequest -Method POST -Uri "http://localhost:8888/orders/$orderId/process"
   Start-Sleep -Seconds 1
 }
 ```

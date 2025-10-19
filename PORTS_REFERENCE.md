@@ -13,7 +13,7 @@ Quick reference for all service ports in the Wolverine + Kafka stack.
 | **Prometheus** | 9090 | HTTP | Prometheus UI & API | Browser, Grafana |
 | **Grafana** | 3000 | HTTP | Grafana dashboards | Browser |
 | **Kafka UI** | 8085 | HTTP | Kafka management UI | Browser |
-| **Wolverine App** | 8081 | HTTP | Application API & metrics | Browser, curl |
+| **Wolverine App** | 8888 | HTTP | Application API & metrics | Browser, curl |
 
 ## Important Port Distinctions
 
@@ -98,8 +98,8 @@ http://localhost:9090
 http://localhost:8085
 
 # Wolverine App - API endpoints
-http://localhost:8081
-http://localhost:8081/metrics  # Prometheus metrics
+http://localhost:8888
+http://localhost:8888/metrics  # Prometheus metrics
 
 # Kafka Exporter - Raw metrics
 http://localhost:9308/metrics
@@ -109,13 +109,13 @@ http://localhost:9308/metrics
 
 ```bash
 # Health check
-curl http://localhost:8081/
+curl http://localhost:8888/
 
 # Process an order (publish to Kafka)
-curl -X POST http://localhost:8081/orders/12345678-1234-1234-1234-123456789012/process
+curl -X POST http://localhost:8888/orders/12345678-1234-1234-1234-123456789012/process
 
 # View application metrics
-curl http://localhost:8081/metrics
+curl http://localhost:8888/metrics
 
 # View Kafka metrics
 curl http://localhost:9308/metrics
@@ -154,7 +154,7 @@ services:
 
   test-app:
     ports:
-      - "8081:8081"
+      - "8888:8888"
 ```
 
 ### Program.cs Kafka Configuration
@@ -245,7 +245,7 @@ netstat -ano | findstr :9092
 │  Browser ──→ :3000 (Grafana)                                │
 │  Browser ──→ :9090 (Prometheus)                             │
 │  Browser ──→ :8085 (Kafka UI)                               │
-│  Browser ──→ :8081 (Wolverine App)                          │
+│  Browser ──→ :8888 (Wolverine App)                          │
 │  Kafka Client ──→ :9094 (Kafka External)                    │
 │                                                              │
 └─────────────────────────────────────────────────────────────┘
@@ -257,7 +257,7 @@ netstat -ano | findstr :9092
 │                                                              │
 │  ┌──────────────┐    :9092      ┌──────────────┐           │
 │  │ Wolverine App│───────────────→│    Kafka     │           │
-│  │   :8081      │                │ :9092, :9094 │           │
+│  │   :8888      │                │ :9092, :9094 │           │
 │  └──────────────┘                └──────────────┘           │
 │         │                               │                    │
 │         │                               │ :2181              │
@@ -300,7 +300,7 @@ netstat -ano | findstr :9092
 docker-compose up -d
 
 # Test from host machine
-curl -X POST http://localhost:8081/orders/$(uuidgen)/process
+curl -X POST http://localhost:8888/orders/$(uuidgen)/process
 
 # Check logs (should NOT see port 9308 errors)
 docker-compose logs test-app

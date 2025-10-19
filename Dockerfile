@@ -17,7 +17,7 @@ WORKDIR /app
 COPY --from=build /app/out ./
 
 # default port (compose maps it)
-ENV ASPNETCORE_URLS=http://+:8081
-EXPOSE 8081
+ENV ASPNETCORE_URLS=http://+:8888
+EXPOSE 8888
 
 ENTRYPOINT ["dotnet", "WolverineProject.dll"]

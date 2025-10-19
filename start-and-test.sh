@@ -46,7 +46,7 @@ sleep 10
 MAX_ATTEMPTS=10
 ATTEMPT=0
 while [ $ATTEMPT -lt $MAX_ATTEMPTS ]; do
-    if curl -s http://localhost:5000/ > /dev/null 2>&1; then
+    if curl -s http://localhost:8888/ > /dev/null 2>&1; then
         echo "   ✅ App is ready!"
         break
     fi
@@ -67,7 +67,7 @@ echo "   Sending 20 test messages..."
 
 for i in {1..20}; do
     ORDER_ID=$(uuidgen)
-    RESPONSE=$(curl -s -X POST http://localhost:5000/orders/$ORDER_ID/process)
+    RESPONSE=$(curl -s -X POST http://localhost:8888/orders/$ORDER_ID/process)
     if [ $? -eq 0 ]; then
         echo "   ✅ Message $i sent: $ORDER_ID"
     else
@@ -115,8 +115,8 @@ echo "🌐 Access URLs:"
 echo "   • Grafana:    http://localhost:3000 (admin/admin)"
 echo "   • Prometheus: http://localhost:9090"
 echo "   • Kafka UI:   http://localhost:8085"
-echo "   • App:        http://localhost:5000"
-echo "   • Metrics:    http://localhost:5000/metrics"
+echo "   • App:        http://localhost:8888"
+echo "   • Metrics:    http://localhost:8888/metrics"
 echo ""
 echo "📊 Grafana Dashboard:"
 echo "   1. Open http://localhost:3000"
@@ -132,6 +132,6 @@ echo "   kill $APP_PID"
 echo "   or: pkill -f WolverineProject"
 echo ""
 echo "🔄 Send more test messages:"
-echo "   curl -X POST http://localhost:5000/orders/\$(uuidgen)/process"
+echo "   curl -X POST http://localhost:8888/orders/\$(uuidgen)/process"
 echo ""
 
